@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-22
+
+- Apply validation: a length warning on a MODIFIED requirement that was
+  already over 500 characters before the change goes under Follow-ups
+  instead of blocking. OpenSpec 2.1.1 and later warn when a MODIFIED
+  requirement is over 500 characters and longer than the main spec's
+  text; earlier versions measured only ADDED ones. A change that takes a
+  requirement from 500 characters or fewer to more than 500 still blocks.
+
 ## 2026-10-22
 
 - Apply validation: a corpus finding the change did not introduce goes

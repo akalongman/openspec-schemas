@@ -151,7 +151,7 @@ artifacts:
       - Each scenario: `#### Scenario: <name>` with WHEN/THEN format
       - **CRITICAL**: Scenarios MUST use exactly 4 hashtags (`####`). Using 3 hashtags or bullets will fail silently.
       - Every requirement MUST have at least one scenario.
-      - Keep each requirement's description (the text between `### Requirement:` and its first scenario) to 500 characters or fewer. `openspec validate` flags longer descriptions in ADDED requirements and in the main spec. This is a warning: normal validation still passes, but `openspec validate --strict` fails on it. When writing a new requirement, state one behavior per requirement: move examples and edge cases into scenarios, and split a requirement that covers several behaviors into separate `### Requirement:` blocks, each with its own scenarios. Under MODIFIED, keep the existing requirement block whole; never split, trim or rewrite existing text just to meet the length. Split an existing long requirement only when the user asks for it, in a change made for that purpose: under MODIFIED, keep its header and every scenario and cut its description down to one behavior without changing its meaning, then add each behavior you removed as its own ADDED requirement with its own scenarios.
+      - Keep each requirement's description (the text between `### Requirement:` and its first scenario) to 500 characters or fewer. `openspec validate` flags longer descriptions in ADDED requirements and in the main spec, and from OpenSpec 2.1.1 in a MODIFIED requirement that the change makes longer. This is a warning: normal validation still passes, but `openspec validate --strict` fails on it. When writing a new requirement, state one behavior per requirement: move examples and edge cases into scenarios, and split a requirement that covers several behaviors into separate `### Requirement:` blocks, each with its own scenarios. Under MODIFIED, keep the existing requirement block whole; never split, trim or rewrite existing text just to meet the length. Split an existing long requirement only when the user asks for it, in a change made for that purpose: under MODIFIED, keep its header and every scenario and cut its description down to one behavior without changing its meaning, then add each behavior you removed as its own ADDED requirement with its own scenarios.
         A maintainer-run normalization of long requirements may also be made by editing the main spec directly, under the invariants of the sanctioned direct edits below.
 
       New capabilities only: the delta spec's first section is `## Purpose` -
@@ -576,11 +576,19 @@ apply:
       change, then the spec validation command named in the project's
       constitution (for example a `specs:lint` script), or
       `openspec validate --specs --strict` when the project names none.
-      Both must pass before the work is declared complete. A finding of
-      the corpus check that this change did not introduce (a long
-      requirement or a Purpose placeholder in a requirement the change
-      neither adds nor modifies) does not block completion: list it under
-      Follow-ups and leave it to the project's normalization.
+      Both must pass before the work is declared complete, with two
+      exceptions. A finding of the corpus check that this change did not
+      introduce (a long requirement or a Purpose placeholder in a
+      requirement the change neither adds nor modifies) does not block
+      completion: list it under Follow-ups and leave it to the project's
+      normalization. A length warning of the change check on a MODIFIED
+      requirement whose description in the project's main spec was
+      already over 500 characters before this change does not block
+      completion either (OpenSpec 2.1.1 and later warn when a MODIFIED
+      requirement is over 500 characters and longer than the main spec's
+      text): list it under Follow-ups the same way. A MODIFIED
+      requirement that this change takes from 500 characters or fewer to
+      more than 500 does block.
 
     When ALL tasks are checked off, end the apply session with a
     "## What shipped" section that lists, in this order, only the

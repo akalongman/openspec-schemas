@@ -105,6 +105,12 @@ assert_contains "$(cat "$S/schema.yaml")" "500 characters" "500-character rule p
 assert_contains "$(cat "$S/schema.yaml")" "openspec validate --specs --strict" "apply last-mile strict validation"
 assert_contains "$(instruction_block apply "**Validation**:" | tr -s '[:space:]' ' ')" "does not block completion: list it under Follow-ups" \
     "apply validation leaves a corpus finding the change did not introduce to Follow-ups"
+assert_contains "$(instruction_block apply "**Validation**:" | tr -s '[:space:]' ' ')" "already over 500 characters before this change does not block completion either" \
+    "apply validation leaves a length warning on an already long MODIFIED requirement to Follow-ups"
+assert_contains "$(instruction_block apply "**Validation**:" | tr -s '[:space:]' ' ')" "from 500 characters or fewer to more than 500 does block" \
+    "apply validation blocks a MODIFIED requirement that this change takes past the limit"
+assert_contains "$(instruction_block specs "500 characters or fewer")" "from OpenSpec 2.1.1 in a MODIFIED requirement that the change makes longer" \
+    "the length rule names the MODIFIED measurement of OpenSpec 2.1.1"
 assert_contains "$(cat "$S/schema.yaml")" "skip_specs: true" "skip_specs explained"
 for c in "retitle" "Purpose" "normalization" "workflow or CI specs"; do assert_contains "$(sanctioned_edits_block)" "$c" "sanctioned direct edit: $c"; done
 assert_contains "$(cat "$S/schema.yaml")" "pull request" "wording covers pull requests"
